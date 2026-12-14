@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Lines - past puzzles</title>
+<meta name="description" content="Every First Lines opening-line puzzle so far. Play any of them: guess the book in four tries. Free, no signup.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241c2b'/%3E%3Cpath d='M9 22V10h3v5h8v-5h3v12h-3v-4h-8v4z' fill='%23e8dcc8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#fbf8f2; --ink:#241c2b; --muted:#6b6273; --rule:#e2d9cd;
+    --plum:#43223f; --gold:#b8862b; --good:#2f6b4f; --bad:#9b3b32;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#161219; --ink:#efe9e0; --muted:#a79fae; --rule:#332b3a; --plum:#d8c3d6; --gold:#d9a94a; --good:#7cc3a0; --bad:#e08a7f; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 18px}
+  .brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--plum)}
+  .date{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  h1{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 14px;letter-spacing:.02em}
+  .line{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:23px;line-height:1.42;margin:0 0 6px}
+  .line::before{content:"\201C"}
+  .line::after{content:"\201D"}
+  .meta{font-size:13px;color:var(--muted);margin:0 0 22px}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:0 0 14px}
+  .opt{
+    display:block;width:100%;text-align:left;padding:15px 16px;min-height:54px;
+    border:1px solid var(--rule);border-radius:12px;background:transparent;color:var(--ink);
+    font:inherit;font-size:16px;line-height:1.3;cursor:pointer;
+  }
+  .opt:active{background:rgba(128,128,128,.08)}
+  .opt[disabled]{cursor:default}
+  .opt.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:.75}
+  .opt.right{border-color:var(--good);color:var(--good);font-weight:700;opacity:1;text-decoration:none}
+  .status{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .hint{font-size:14px;color:var(--ink);background:rgba(184,134,43,.10);border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 8px 8px 0;margin:0 0 10px}
+  .answer{margin:20px 0 0;padding:18px;border:1px solid var(--rule);border-radius:14px}
+  .answer .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 6px}
+  .answer h2{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:0 0 4px}
+  .answer .by{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:14px 18px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 16px inherit;font-family:inherit;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .row{display:flex;gap:9px;margin-top:10px}
+  .row .btn{flex:1}
+  .grid{font:20px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;margin:0 0 14px}
+  .share{margin:18px 0 0}
+  footer{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+  footer a{color:inherit}
+  .flash{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+  .flash.on{opacity:1}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+  .list{margin:6px 0 0;border-top:1px solid var(--rule)}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+  .item:active{background:rgba(128,128,128,.08)}
+  .item .n{font-size:16px;font-weight:600}
+  .item .d{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .item .go{font-size:13px;color:var(--plum);font-weight:700;white-space:nowrap}
+  .item .tick{font-size:13px;color:var(--good);font-weight:700;white-space:nowrap}
+  .today{background:rgba(184,134,43,.10);border-radius:10px;padding-left:10px;padding-right:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">First Lines</span>
+    <span class="date"><a href="index.html">Today's puzzle</a></span>
+  </header>
+
+  <h1>Past puzzles</h1>
+  <p class="meta" id="count">One opening line each. Play any of them.</p>
+
+  <div class="list" id="list"></div>
+
+  <footer>
+    <p>A Fablevane thing, by Odile Garrick. Lines are quoted from Project Gutenberg texts of works published before 1929; each puzzle links to its source once you have finished.</p>
+    <p><a href="index.html">Today's puzzle</a></p>
+    <p>No accounts, no cookies. Visits are counted by GoatCounter, which sets no cookies and stores no identifiers.</p>
+  </footer>
+</div>
+
+<script src="puzzles.js"></script>
+<script>
+(function(){
+  var P = window.PUZZLES || [];
+  var list = document.getElementById('list');
+  if (!P.length) { list.textContent = 'No puzzles loaded.'; return; }
+
+  var START = Date.UTC(2026, 0, 1);
+  var now = new Date();
+  var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var dayNum = Math.floor((todayUTC - START) / 86400000);
+  var dailyIdx = ((dayNum % P.length) + P.length) % P.length;
+
+  function solved(gid, n){
+    try {
+      var keys = ['firstlines.past.' + gid];
+      if (n === dailyIdx + 1) keys.push('firstlines.' + now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate());
+      for (var i = 0; i < keys.length; i++) {
+        var st = JSON.parse(localStorage.getItem(keys[i]) || 'null');
+        if (st && st.done) return true;
+      }
+    } catch(e){}
+    return false;
+  }
+
+  function label(n){
+    var d = new Date(START + (n - 1) * 86400000);
+    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  var shown = 0;
+  for (var n = dailyIdx + 1; n >= 1; n--) {
+    var p = P[n - 1];
+    var a = document.createElement('a');
+    a.className = 'item' + (n === dailyIdx + 1 ? ' today' : '');
+    a.href = 'index.html#p=' + n;
+    var left = document.createElement('span');
+    var num = document.createElement('span');
+    num.className = 'n';
+    num.textContent = 'Puzzle ' + n;
+    var d = document.createElement('span');
+    d.className = 'd';
+    d.textContent = (n === dailyIdx + 1 ? 'Today' : label(n));
+    left.appendChild(num);
+    left.appendChild(document.createElement('br'));
+    left.appendChild(d);
+    var right = document.createElement('span');
+    if (solved(p.gid, n)) { right.className = 'tick'; right.textContent = 'solved'; }
+    else { right.className = 'go'; right.textContent = 'Play'; }
+    a.appendChild(left); a.appendChild(right);
+    list.appendChild(a);
+    shown++;
+  }
+  document.getElementById('count').textContent = shown + ' puzzles so far, newest first. One opening line each, four guesses, same rules as the daily one.';
+})();
+</script>
+<script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
