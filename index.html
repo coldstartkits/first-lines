@@ -1,1 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Lines - a daily opening-line quiz</title>
+<meta name="description" content="One famous opening line of a novel a day. Guess the book in four tries. A new puzzle every day, the same one for everyone, free and no signup.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241c2b'/%3E%3Cpath d='M9 22V10h3v5h8v-5h3v12h-3v-4h-8v4z' fill='%23e8dcc8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#fbf8f2; --ink:#241c2b; --muted:#6b6273; --rule:#e2d9cd;
+    --plum:#43223f; --gold:#b8862b; --good:#2f6b4f; --bad:#9b3b32;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#161219; --ink:#efe9e0; --muted:#a79fae; --rule:#332b3a; --plum:#d8c3d6; --gold:#d9a94a; --good:#7cc3a0; --bad:#e08a7f; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 18px}
+  .brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--plum)}
+  .date{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  h1{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 14px;letter-spacing:.02em}
+  .line{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:23px;line-height:1.42;margin:0 0 6px}
+  .line::before{content:"\201C"}
+  .line::after{content:"\201D"}
+  .meta{font-size:13px;color:var(--muted);margin:0 0 22px}
+  .opts{display:flex;flex-direction:column;gap:9px;margin:0 0 14px}
+  .opt{
+    display:block;width:100%;text-align:left;padding:15px 16px;min-height:54px;
+    border:1px solid var(--rule);border-radius:12px;background:transparent;color:var(--ink);
+    font:inherit;font-size:16px;line-height:1.3;cursor:pointer;
+  }
+  .opt:active{background:rgba(128,128,128,.08)}
+  .opt[disabled]{cursor:default}
+  .opt.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:.75}
+  .opt.right{border-color:var(--good);color:var(--good);font-weight:700;opacity:1;text-decoration:none}
+  .status{font-size:14px;color:var(--muted);margin:0 0 12px}
+  .hint{font-size:14px;color:var(--ink);background:rgba(184,134,43,.10);border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 8px 8px 0;margin:0 0 10px}
+  .answer{margin:20px 0 0;padding:18px;border:1px solid var(--rule);border-radius:14px}
+  .answer .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 6px}
+  .answer h2{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:0 0 4px}
+  .answer .by{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:14px 18px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 16px inherit;font-family:inherit;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .row{display:flex;gap:9px;margin-top:10px}
+  .row .btn{flex:1}
+  .grid{font:20px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;margin:0 0 14px}
+  .share{margin:18px 0 0}
+  footer{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);line-height:1.6}
+  footer a{color:inherit}
+  .flash{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+  .flash.on{opacity:1}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">First Lines</span>
+    <span class="date" id="dateLabel"></span>
+  </header>
 
+  <h1 id="puzzleNo">Opening line</h1>
+  <p class="line" id="line"></p>
+  <p class="meta" id="meta">Four guesses. One book a day, the same one for everyone.</p>
+
+  <div id="hints"></div>
+  <div class="opts" id="opts"></div>
+  <p class="status" id="status"></p>
+  <div id="result"></div>
+
+  <footer>
+    <p>A Fablevane thing, by Odile Garrick. Lines are quoted from Project Gutenberg texts of works published before 1929; each puzzle links to its source once you have finished.</p>
+    <p>No accounts, no cookies. Visits are counted by GoatCounter, which sets no cookies and stores no identifiers.</p>
+  </footer>
+</div>
+
+<div class="flash" id="flash" role="status"></div>
+
+<script src="puzzles.js"></script>
+<script>
+(function(){
+  var P = window.PUZZLES || [];
+  if (!P.length) { document.getElementById('line').textContent = 'No puzzles loaded.'; return; }
+
+  var START = Date.UTC(2026, 0, 1);
+  var now = new Date();
+  var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var dayNum = Math.floor((todayUTC - START) / 86400000);
+  var idx = ((dayNum % P.length) + P.length) % P.length;
+  var puzzle = P[idx];
+  var dateKey = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
+
+  var MAX = 4;
+  var storeKey = 'firstlines.' + dateKey;
+
+  var els = {
+    date: document.getElementById('dateLabel'),
+    no: document.getElementById('puzzleNo'),
+    line: document.getElementById('line'),
+    meta: document.getElementById('meta'),
+    opts: document.getElementById('opts'),
+    status: document.getElementById('status'),
+    hints: document.getElementById('hints'),
+    result: document.getElementById('result'),
+    flash: document.getElementById('flash')
+  };
+
+  els.date.textContent = now.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  els.no.textContent = 'Puzzle ' + (idx + 1) + ' of ' + P.length;
+  els.line.textContent = puzzle.line;
+
+  // Six options: the answer plus five others, fixed for the day so everyone sees the same set.
+  function options(){
+    var out = [puzzle.title];
+    for (var k = 1; out.length < 6 && k < 200; k++) {
+      var t = P[(idx * 7 + k * 11) % P.length].title;
+      if (out.indexOf(t) === -1) out.push(t);
+    }
+    // stable shuffle so the answer is not always first
+    var seed = idx + 1;
+    for (var i = out.length - 1; i > 0; i--) {
+      seed = (seed * 9301 + 49297) % 233280;
+      var j = Math.floor(seed / 233280 * (i + 1));
+      var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  var state = { guesses: [], done: false, won: false };
+  try {
+    var saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
+    if (saved && saved.guesses) state = saved;
+  } catch(e){}
+
+  function save(){ try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch(e){} }
+
+  function hintText(n){
+    if (n === 1) return 'Published in ' + puzzle.year + '.';
+    if (n === 2) return 'By ' + puzzle.author + '.';
+    return '';
+  }
+
+  function grid(){
+    var cells = '';
+    for (var i = 0; i < MAX; i++) {
+      if (i < state.guesses.length) cells += (state.guesses[i] === puzzle.title) ? '\uD83D\uDFE9' : '\uD83D\uDFE5';
+      else cells += '\u2B1C';
+    }
+    return cells;
+  }
+
+  function shareText(){
+    var score = state.won ? state.guesses.length + '/' + MAX : 'X/' + MAX;
+    return 'First Lines \u00b7 ' + els.date.textContent + '\n' + grid() + ' ' + score + '\n' +
+      'https://coldstartkits.github.io/first-lines/';
+  }
+
+  function flash(msg){
+    els.flash.textContent = msg;
+    els.flash.classList.add('on');
+    setTimeout(function(){ els.flash.classList.remove('on'); }, 1600);
+  }
+
+  function copyShare(){
+    var text = shareText();
+    function done(){ flash('Copied. Paste it anywhere.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ flash('Copy failed. Select the text yourself.'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function renderAnswer(){
+    els.opts.style.display = 'none';
+    els.status.textContent = '';
+    els.result.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'answer';
+    var kick = document.createElement('p');
+    kick.className = 'kicker';
+    kick.textContent = state.won ? 'Got it in ' + state.guesses.length + ' of ' + MAX : 'Out of guesses';
+    var h = document.createElement('h2');
+    h.textContent = puzzle.title;
+    var by = document.createElement('p');
+    by.className = 'by';
+    by.textContent = puzzle.author + ', ' + puzzle.year;
+    var g = document.createElement('p');
+    g.className = 'grid';
+    g.textContent = grid();
+    var link = document.createElement('p');
+    link.className = 'by';
+    link.style.margin = '0 0 12px';
+    var a = document.createElement('a');
+    a.href = 'https://www.gutenberg.org/ebooks/' + puzzle.gid;
+    a.rel = 'noopener';
+    a.textContent = 'The text at Project Gutenberg';
+    link.appendChild(a);
+    box.appendChild(kick); box.appendChild(h); box.appendChild(by); box.appendChild(g); box.appendChild(link);
+    els.result.appendChild(box);
+
+    var share = document.createElement('div');
+    share.className = 'share';
+    var b1 = document.createElement('button');
+    b1.className = 'btn'; b1.type = 'button'; b1.textContent = 'Copy my result';
+    b1.addEventListener('click', copyShare);
+    var b2 = document.createElement('button');
+    b2.className = 'btn secondary'; b2.type = 'button'; b2.textContent = 'New puzzle tomorrow';
+    b2.disabled = true;
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.appendChild(b1); row.appendChild(b2);
+    share.appendChild(row);
+    els.result.appendChild(share);
+  }
+
+  function render(){
+    var opts = options();
+    els.opts.innerHTML = '';
+    els.hints.innerHTML = '';
+    opts.forEach(function(title){
+      var b = document.createElement('button');
+      b.className = 'opt'; b.type = 'button'; b.textContent = title;
+      var guessed = state.guesses.indexOf(title) !== -1;
+      if (guessed) { b.disabled = true; b.classList.add(title === puzzle.title ? 'right' : 'wrong'); }
+      if (state.done) b.disabled = true;
+      b.addEventListener('click', function(){ guess(title); });
+      els.opts.appendChild(b);
+    });
+    if (state.done) { renderAnswer(); return; }
+    var left = MAX - state.guesses.length;
+    els.status.textContent = 'Guess ' + (state.guesses.length + 1) + ' of ' + MAX + (left === 1 ? ' \u00b7 last one' : '');
+    for (var i = 1; i <= Math.min(2, state.guesses.length); i++) {
+      var p = document.createElement('p');
+      p.className = 'hint';
+      p.textContent = hintText(i);
+      els.hints.appendChild(p);
+    }
+  }
+
+  function guess(title){
+    if (state.done) return;
+    state.guesses.push(title);
+    if (title === puzzle.title) { state.done = true; state.won = true; }
+    else if (state.guesses.length >= MAX) { state.done = true; state.won = false; }
+    save();
+    render();
+  }
+
+  render();
+})();
+</script>
+<script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
