@@ -94,12 +94,16 @@
   var now = new Date();
   var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   var dayNum = Math.floor((todayUTC - START) / 86400000);
-  var dailyIdx = ((dayNum % P.length) + P.length) % P.length;
 
-  function solved(gid, n){
+  // Which day each puzzle last ran, read off the fixed schedule in puzzles.js.
+  var S = window.SCHEDULE || [];
+  var lastRun = {};
+  for (var d = 0; d <= dayNum && d < S.length; d++) lastRun[S[d]] = d;
+
+  function solved(gid, isToday){
     try {
       var keys = ['firstlines.past.' + gid];
-      if (n === dailyIdx + 1) keys.push('firstlines.' + now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate());
+      if (isToday) keys.push('firstlines.' + now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate());
       for (var i = 0; i < keys.length; i++) {
         var st = JSON.parse(localStorage.getItem(keys[i]) || 'null');
         if (st && st.done) return true;
@@ -108,36 +112,35 @@
     return false;
   }
 
-  // The day this puzzle last ran: the most recent day whose number lands on it.
-  function lastRun(n){
-    return dayNum - ((dayNum - (n - 1)) % P.length);
-  }
-  function label(n){
-    var d = new Date(START + lastRun(n) * 86400000);
-    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  function label(day){
+    var dt = new Date(START + day * 86400000);
+    return dt.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
+  var nums = Object.keys(lastRun).map(Number).sort(function(x, y){ return lastRun[y] - lastRun[x]; });
   var shown = 0;
-  for (var n = dailyIdx + 1; n >= 1; n--) {
-    var p = P[n - 1];
-    var a = document.createElement('a');
-    a.className = 'item' + (n === dailyIdx + 1 ? ' today' : '');
-    a.href = 'index.html#p=' + n;
+  for (var k = 0; k < nums.length; k++) {
+    var n = nums[k], p = P[n - 1];
+    if (!p) continue;
+    var isToday = lastRun[n] === dayNum;
+    var link = document.createElement('a');
+    link.className = 'item' + (isToday ? ' today' : '');
+    link.href = 'index.html#p=' + n;
     var left = document.createElement('span');
     var num = document.createElement('span');
     num.className = 'n';
     num.textContent = 'Puzzle ' + n;
-    var d = document.createElement('span');
-    d.className = 'd';
-    d.textContent = (n === dailyIdx + 1 ? 'Today' : label(n));
+    var dt2 = document.createElement('span');
+    dt2.className = 'd';
+    dt2.textContent = isToday ? 'Today' : label(lastRun[n]);
     left.appendChild(num);
     left.appendChild(document.createElement('br'));
-    left.appendChild(d);
+    left.appendChild(dt2);
     var right = document.createElement('span');
-    if (solved(p.gid, n)) { right.className = 'tick'; right.textContent = 'solved'; }
+    if (solved(p.gid, isToday)) { right.className = 'tick'; right.textContent = 'solved'; }
     else { right.className = 'go'; right.textContent = 'Play'; }
-    a.appendChild(left); a.appendChild(right);
-    list.appendChild(a);
+    link.appendChild(left); link.appendChild(right);
+    list.appendChild(link);
     shown++;
   }
   document.getElementById('count').textContent = shown + ' puzzles so far, newest first. One opening line each, four guesses, same rules as the daily one.';
