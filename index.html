@@ -74,6 +74,7 @@
 
   <footer>
     <p>A Fablevane thing, by Odile Garrick. Lines are quoted from Project Gutenberg texts of works published before 1929; each puzzle links to its source once you have finished.</p>
+    <p><a href="archive.html">Past puzzles</a>: every puzzle so far, in one list.</p>
     <p>No accounts, no cookies. Visits are counted by GoatCounter, which sets no cookies and stores no identifiers.</p>
   </footer>
 </div>
@@ -90,12 +91,19 @@
   var now = new Date();
   var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   var dayNum = Math.floor((todayUTC - START) / 86400000);
-  var idx = ((dayNum % P.length) + P.length) % P.length;
+  var dailyIdx = ((dayNum % P.length) + P.length) % P.length;
+
+  // Archive: index.html#p=12 opens puzzle 12, as long as it has already run.
+  var asked = 0;
+  var hm = /^#p=(\d+)$/.exec(location.hash || '');
+  if (hm) asked = parseInt(hm[1], 10);
+  var playingPast = asked >= 1 && asked <= dailyIdx + 1 && (asked - 1) !== dailyIdx;
+  var idx = playingPast ? asked - 1 : dailyIdx;
   var puzzle = P[idx];
   var dateKey = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
 
   var MAX = 4;
-  var storeKey = 'firstlines.' + dateKey;
+  var storeKey = playingPast ? 'firstlines.past.' + puzzle.gid : 'firstlines.' + dateKey;
 
   var els = {
     date: document.getElementById('dateLabel'),
@@ -109,9 +117,19 @@
     flash: document.getElementById('flash')
   };
 
-  els.date.textContent = now.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  els.date.textContent = playingPast ? 'From the archive' : now.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   els.no.textContent = 'Puzzle ' + (idx + 1) + ' of ' + P.length;
   els.line.textContent = puzzle.line;
+  if (playingPast) {
+    els.meta.textContent = 'An earlier puzzle. Four guesses, same rules.';
+    var back = document.createElement('p');
+    back.className = 'meta';
+    var bl = document.createElement('a');
+    bl.href = 'index.html';
+    bl.textContent = 'Play today\u2019s puzzle';
+    back.appendChild(bl);
+    els.meta.parentNode.insertBefore(back, els.meta.nextSibling);
+  }
 
   // Six options: the answer plus five others, fixed for the day so everyone sees the same set.
   function options(){
@@ -155,7 +173,8 @@
 
   function shareText(){
     var score = state.won ? state.guesses.length + '/' + MAX : 'X/' + MAX;
-    return 'First Lines \u00b7 ' + els.date.textContent + '\n' + grid() + ' ' + score + '\n' +
+    var stamp = playingPast ? '#' + (idx + 1) : els.date.textContent;
+    return 'First Lines \u00b7 ' + stamp + '\n' + grid() + ' ' + score + '\n' +
       'https://coldstartkits.github.io/first-lines/';
   }
 
@@ -214,8 +233,14 @@
     b1.className = 'btn'; b1.type = 'button'; b1.textContent = 'Copy my result';
     b1.addEventListener('click', copyShare);
     var b2 = document.createElement('button');
-    b2.className = 'btn secondary'; b2.type = 'button'; b2.textContent = 'New puzzle tomorrow';
-    b2.disabled = true;
+    b2.className = 'btn secondary'; b2.type = 'button';
+    if (playingPast) {
+      b2.textContent = 'Back to the archive';
+      b2.addEventListener('click', function(){ location.href = 'archive.html'; });
+    } else {
+      b2.textContent = 'New puzzle tomorrow';
+      b2.disabled = true;
+    }
     var row = document.createElement('div');
     row.className = 'row';
     row.appendChild(b1); row.appendChild(b2);
