@@ -491,5 +491,150 @@ window.PUZZLES = [
     author: "Charlotte Perkins Gilman",
     year: 1892,
     gid: 1952
+  },
+  {
+    line: "The family of Dashwood had long been settled in Sussex.",
+    title: "Sense and Sensibility",
+    author: "Jane Austen",
+    year: 1811,
+    gid: 161
+  },
+  {
+    line: "One evening of late summer, before the nineteenth century had reached one-third of its span, a young man and woman, the latter carrying a child, were approaching the large village of Weydon-Priors, in Upper Wessex, on foot.",
+    title: "The Mayor of Casterbridge",
+    author: "Thomas Hardy",
+    year: 1886,
+    gid: 143
+  },
+  {
+    line: "The rambler who, for old association or other reasons, should trace the forsaken coach-road running almost in a meridional line from Bristol to the south shore of England, would find himself during the latter half of his journey in the vicinity of some extensive woodlands, interspersed with apple-orchards.",
+    title: "The Woodlanders",
+    author: "Thomas Hardy",
+    year: 1887,
+    gid: 482
+  },
+  {
+    line: "With a single drop of ink for a mirror, the Egyptian sorcerer undertakes to reveal to any chance comer far-reaching visions of the past.",
+    title: "Adam Bede",
+    author: "George Eliot",
+    year: 1859,
+    gid: 507
+  },
+  {
+    line: "I was born in the year 1632, in the city of York, of a good family, though not of that country, my father being a foreigner of Bremen, who settled first at Hull.",
+    title: "Robinson Crusoe",
+    author: "Daniel Defoe",
+    year: 1719,
+    gid: 521
+  },
+  {
+    line: "This is the story of what a Woman's patience can endure, and what a Man's resolution can achieve.",
+    title: "The Woman in White",
+    author: "Wilkie Collins",
+    year: 1859,
+    gid: 583
+  },
+  {
+    line: "As the manager of the Performance sits before the curtain on the boards and looks into the Fair, a feeling of profound melancholy comes over him in his survey of the bustling place.",
+    title: "Vanity Fair",
+    author: "William Makepeace Thackeray",
+    year: 1848,
+    gid: 599
+  },
+  {
+    line: "My object is to explain the motive which has induced me to refuse the right hand of friendship to my cousin, John Herncastle.",
+    title: "The Moonstone",
+    author: "Wilkie Collins",
+    year: 1868,
+    gid: 155
+  },
+  {
+    line: "If it had not rained on a certain May morning Valancy Stirling's whole life would have been entirely different.",
+    title: "The Blue Castle",
+    author: "L. M. Montgomery",
+    year: 1926,
+    gid: 67979
+  },
+  {
+    line: "It was a wonderful night, such a night as is only possible when we are young, dear reader.",
+    title: "White Nights",
+    author: "Fyodor Dostoevsky",
+    year: 1848,
+    gid: 36034
+  },
+  {
+    line: "When Caroline Meeber boarded the afternoon train for Chicago, her total outfit consisted of a small trunk, a cheap imitation alligator-skin satchel, a small lunch in a paper box, and a yellow leather snap purse, containing her ticket, a scrap of paper with her sister's address in Van Buren Street, and four dollars in money.",
+    title: "Sister Carrie",
+    author: "Theodore Dreiser",
+    year: 1900,
+    gid: 233
+  },
+  {
+    line: "My true name is so well known in the records or registers at Newgate, and in the Old Bailey, and there are some things of such consequence still depending there, relating to my particular conduct, that it is not be expected I should set my name or the account of my family to this work; perhaps, afte",
+    title: "Moll Flanders",
+    author: "Daniel Defoe",
+    year: 1722,
+    gid: 370
+  },
+  {
+    line: "A throng of bearded men, in sad-colored garments, and gray, steeple-crowned hats, intermixed with women, some wearing hoods and others bareheaded, was assembled in front of a wooden edifice, the door of which was heavily timbered with oak, and studded with iron spikes.",
+    title: "The Scarlet Letter",
+    author: "Nathaniel Hawthorne",
+    year: 1850,
+    gid: 25344
+  },
+  {
+    line: "Scarcely had the Abbey Bell tolled for five minutes, and already was the Church of the Capuchins thronged with Auditors.",
+    title: "The Monk",
+    author: "Matthew Lewis",
+    year: 1796,
+    gid: 601
+  },
+  {
+    line: "The cold passed reluctantly from the earth, and the retiring fogs revealed an army stretched out on the hills, resting.",
+    title: "The Red Badge of Courage",
+    author: "Stephen Crane",
+    year: 1895,
+    gid: 73
+  },
+  {
+    line: "In a castle of Westphalia, belonging to the Baron of Thunder-ten-Tronckh, lived a youth, whom nature had endowed with the most gentle manners.",
+    title: "Candide",
+    author: "Voltaire",
+    year: 1759,
+    gid: 19942
+  },
+  {
+    line: "On the pleasant banks of the Garonne, in the province of Gascony, stood, in the year 1584, the château of Monsieur St.",
+    title: "The Mysteries of Udolpho",
+    author: "Ann Radcliffe",
+    year: 1794,
+    gid: 3268
+  },
+  {
+    line: "One dollar and eighty-seven cents. That was all.",
+    title: "The Gift of the Magi",
+    author: "O. Henry",
+    year: 1905,
+    gid: 7256
+  },
+  {
+    line: "A green and yellow parrot, which hung in a cage outside the door, kept repeating over and over: \"Allez vous-en! Allez vous-en! Sapristi! That's all right!\"",
+    title: "The Awakening",
+    author: "Kate Chopin",
+    year: 1899,
+    gid: 160
+  },
+  {
+    line: "Toward the end of the year 1920 the Government of the United States had practically completed the programme, adopted during the last months of President Winthrop's administration.",
+    title: "The King in Yellow",
+    author: "Robert W. Chambers",
+    year: 1895,
+    gid: 8492
   }
 ];
+
+// Day-to-puzzle map: SCHEDULE[day] is the puzzle number that runs that day,
+// counting days from 1 Jan 2026. Append to it; never rewrite an entry that has
+// already run, or someone's finished puzzle changes book underneath them.
+window.SCHEDULE = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79];
