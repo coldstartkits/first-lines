@@ -211,5 +211,285 @@ window.PUZZLES = [
     author: "John Buchan",
     year: 1915,
     gid: 558
+  },
+  {
+    line: "No one would have believed in the last years of the nineteenth century that this world was being watched keenly and closely by intelligences greater than man's and yet as mortal as his own.",
+    title: "The War of the Worlds",
+    author: "H. G. Wells",
+    year: 1898,
+    gid: 36
+  },
+  {
+    line: "Emma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to unite some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her.",
+    title: "Emma",
+    author: "Jane Austen",
+    year: 1815,
+    gid: 158
+  },
+  {
+    line: "I do not propose to add anything to what has already been written concerning the loss of the Lady Vain.",
+    title: "The Island of Doctor Moreau",
+    author: "H. G. Wells",
+    year: 1896,
+    gid: 159
+  },
+  {
+    line: "Selden paused in surprise.",
+    title: "The House of Mirth",
+    author: "Edith Wharton",
+    year: 1905,
+    gid: 284
+  },
+  {
+    line: "Although I am an old man, night is generally my time for walking.",
+    title: "The Old Curiosity Shop",
+    author: "Charles Dickens",
+    year: 1841,
+    gid: 700
+  },
+  {
+    line: "Dark spruce forest frowned on either side the frozen waterway.",
+    title: "White Fang",
+    author: "Jack London",
+    year: 1906,
+    gid: 910
+  },
+  {
+    line: "London. Michaelmas term lately over, and the Lord Chancellor sitting in Lincoln's Inn Hall.",
+    title: "Bleak House",
+    author: "Charles Dickens",
+    year: 1853,
+    gid: 1023
+  },
+  {
+    line: "Happy families are all alike; every unhappy family is unhappy in its own way.",
+    title: "Anna Karenina",
+    author: "Leo Tolstoy",
+    year: 1878,
+    gid: 1399
+  },
+  {
+    line: "One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin.",
+    title: "The Metamorphosis",
+    author: "Franz Kafka",
+    year: 1915,
+    gid: 5200
+  },
+  {
+    line: "When Mary Lennox was sent to Misselthwaite Manor to live with her uncle everybody said she was the most disagreeable-looking child ever seen.",
+    title: "The Secret Garden",
+    author: "Frances Hodgson Burnett",
+    year: 1911,
+    gid: 17396
+  },
+  {
+    line: "“Christmas won't be Christmas without any presents,” grumbled Jo, lying on the rug.",
+    title: "Little Women",
+    author: "Louisa May Alcott",
+    year: 1868,
+    gid: 37106
+  },
+  {
+    line: "I was born in the northern part of this united kingdom, in the house of my grandfather, a gentleman of considerable fortune and influence.",
+    title: "The Adventures of Roderick Random",
+    author: "Tobias Smollett",
+    year: 1748,
+    gid: 4085
+  },
+  {
+    line: "Marley was dead: to begin with.",
+    title: "A Christmas Carol",
+    author: "Charles Dickens",
+    year: 1843,
+    gid: 46
+  },
+  {
+    line: "All children, except one, grow up.",
+    title: "Peter Pan",
+    author: "J. M. Barrie",
+    year: 1911,
+    gid: 16
+  },
+  {
+    line: "“Tom!”",
+    title: "The Adventures of Tom Sawyer",
+    author: "Mark Twain",
+    year: 1876,
+    gid: 74
+  },
+  {
+    line: "In the first place, Cranford is in possession of the Amazons.",
+    title: "Cranford",
+    author: "Elizabeth Gaskell",
+    year: 1853,
+    gid: 394
+  },
+  {
+    line: "On the 24th of February, 1815, the look-out at Notre-Dame de la Garde signalled the three-master, the Pharaon, from Smyrna, Trieste, and Naples.",
+    title: "The Count of Monte Cristo",
+    author: "Alexandre Dumas",
+    year: 1844,
+    gid: 1184
+  },
+  {
+    line: "On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly, as though in hesitation, towards K. bridge.",
+    title: "Crime and Punishment",
+    author: "Fyodor Dostoevsky",
+    year: 1866,
+    gid: 2554
+  },
+  {
+    line: "“Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes.”",
+    title: "War and Peace",
+    author: "Leo Tolstoy",
+    year: 1869,
+    gid: 2600
+  },
+  {
+    line: "I am a sick man…. I am a spiteful man.",
+    title: "Notes from Underground",
+    author: "Fyodor Dostoevsky",
+    year: 1864,
+    gid: 600
+  },
+  {
+    line: "Alexey Fyodorovitch Karamazov was the third son of Fyodor Pavlovitch Karamazov, a land owner well known in our district in his own day, and still remembered among us owing to his gloomy and tragic death.",
+    title: "The Brothers Karamazov",
+    author: "Fyodor Dostoevsky",
+    year: 1880,
+    gid: 28054
+  },
+  {
+    line: "In 1815, M. Charles-François-Bienvenu Myriel was Bishop of D——",
+    title: "Les Misérables",
+    author: "Victor Hugo",
+    year: 1862,
+    gid: 135
+  },
+  {
+    line: "It began in a woman's club in London on a February afternoon.",
+    title: "The Enchanted April",
+    author: "Elizabeth von Arnim",
+    year: 1922,
+    gid: 16389
+  },
+  {
+    line: "It was in the spring of the year 1894 that all London was interested, and the fashionable world dismayed, by the murder of the Honourable Ronald Adair.",
+    title: "The Return of Sherlock Holmes",
+    author: "Arthur Conan Doyle",
+    year: 1905,
+    gid: 108
+  },
+  {
+    line: "Mrs. Rachel Lynde lived just where the Avonlea main road dipped down into a little hollow, fringed with alders and ladies' eardrops.",
+    title: "Anne of Green Gables",
+    author: "L. M. Montgomery",
+    year: 1908,
+    gid: 45
+  },
+  {
+    line: "No one who had ever seen Catherine Morland in her infancy would have supposed her born to be an heroine.",
+    title: "Northanger Abbey",
+    author: "Jane Austen",
+    year: 1817,
+    gid: 121
+  },
+  {
+    line: "Sir Walter Elliot, of Kellynch Hall, in Somersetshire, was a man who, for his own amusement, never took up any book but the Baronetage.",
+    title: "Persuasion",
+    author: "Jane Austen",
+    year: 1817,
+    gid: 105
+  },
+  {
+    line: "The first ray of light which illumines the gloom, and converts into a dazzling brilliancy that obscurity in which the earlier history of the public career of the immortal Pickwick would appear to be involved, is derived from the perusal of the following entry in the Transactions of the Pickwick Club.",
+    title: "The Pickwick Papers",
+    author: "Charles Dickens",
+    year: 1837,
+    gid: 580
+  },
+  {
+    line: "Among other public buildings in a certain town, which for many reasons it will be prudent to refrain from mentioning, and to which I will assign no fictitious name, there is one anciently common to most towns, great or small.",
+    title: "Oliver Twist",
+    author: "Charles Dickens",
+    year: 1838,
+    gid: 730
+  },
+  {
+    line: "Mr. Utterson the lawyer was a man of a rugged countenance, that was never lighted by a smile.",
+    title: "Strange Case of Dr Jekyll and Mr Hyde",
+    author: "Robert Louis Stevenson",
+    year: 1886,
+    gid: 43
+  },
+  {
+    line: "It was about three o'clock of a winter's afternoon in Tai-o-hae, the French capital and port of entry of the Marquesas Islands.",
+    title: "The Wrecker",
+    author: "Robert Louis Stevenson",
+    year: 1892,
+    gid: 1024
+  },
+  {
+    line: "I have received your esteemed favour of the 13th ultimo, whereby it appeareth, that you have read those sheets of mine, and approve of the scheme I have laid down for our intended excursion.",
+    title: "The Expedition of Humphry Clinker",
+    author: "Tobias Smollett",
+    year: 1771,
+    gid: 2160
+  },
+  {
+    line: "There was no hope for him this time: it was the third stroke.",
+    title: "Dubliners",
+    author: "James Joyce",
+    year: 1914,
+    gid: 2814
+  },
+  {
+    line: "Mr. Hungerton, her father, really was the most tactless person upon earth,--a fluffy, feathery, untidy cockatoo of a man, perfectly good-natured, but absolutely centered upon his own silly self.",
+    title: "The Lost World",
+    author: "Arthur Conan Doyle",
+    year: 1912,
+    gid: 139
+  },
+  {
+    line: "In the year 1878 I took my degree of Doctor of Medicine of the University of London, and proceeded to Netley to go through the course prescribed for surgeons in the army.",
+    title: "A Study in Scarlet",
+    author: "Arthur Conan Doyle",
+    year: 1887,
+    gid: 244
+  },
+  {
+    line: "Manfred, Prince of Otranto, had one son and one daughter: the latter, a most beautiful virgin, aged eighteen, was called Matilda.",
+    title: "The Castle of Otranto",
+    author: "Horace Walpole",
+    year: 1764,
+    gid: 696
+  },
+  {
+    line: "My father had a small estate in Nottinghamshire; I was the third of five sons.",
+    title: "Gulliver's Travels",
+    author: "Jonathan Swift",
+    year: 1726,
+    gid: 829
+  },
+  {
+    line: "I was ever of opinion, that the honest man who married and brought up a large family, did more service than he who continued single, and only talked of population.",
+    title: "The Vicar of Wakefield",
+    author: "Oliver Goldsmith",
+    year: 1766,
+    gid: 2667
+  },
+  {
+    line: "As the Milvains sat down to breakfast the clock of Wattleborough parish church struck eight; it was two miles away, but the strokes were borne very distinctly on the west wind this autumn morning.",
+    title: "New Grub Street",
+    author: "George Gissing",
+    year: 1891,
+    gid: 1709
+  },
+  {
+    line: "It is very seldom that mere ordinary people like John and myself secure ancestral halls for the summer.",
+    title: "The Yellow Wallpaper",
+    author: "Charlotte Perkins Gilman",
+    year: 1892,
+    gid: 1952
   }
 ];
