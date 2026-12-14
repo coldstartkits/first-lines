@@ -5,21 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>First Lines - a daily opening-line quiz</title>
 <meta name="description" content="One famous opening line of a novel a day. Guess the book in four tries. A new puzzle every day, the same one for everyone, free and no signup.">
-<link rel="canonical" href="https://coldstartkits.github.io/first-lines/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Cold Start">
-<meta property="og:title" content="First Lines">
-<meta property="og:description" content="One famous opening line a day. Guess the book in four tries.">
-<meta property="og:url" content="https://coldstartkits.github.io/first-lines/">
-<meta property="og:image" content="https://coldstartkits.github.io/first-lines/7-first-lines.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A quoted opening line: Call me Ishmael.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="First Lines">
-<meta name="twitter:description" content="One famous opening line a day. Guess the book in four tries.">
-<meta name="twitter:image" content="https://coldstartkits.github.io/first-lines/7-first-lines.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241c2b'/%3E%3Cpath d='M9 22V10h3v5h8v-5h3v12h-3v-4h-8v4z' fill='%23e8dcc8'/%3E%3C/svg%3E">
 <style>
@@ -77,31 +62,25 @@
     <span class="brand">First Lines</span>
     <span class="date" id="dateLabel"></span>
   </header>
-
   <h1 id="puzzleNo">Opening line</h1>
   <p class="line" id="line"></p>
   <p class="meta" id="meta">Four guesses. One book a day, the same one for everyone.</p>
-
   <div id="hints"></div>
   <div class="opts" id="opts"></div>
   <p class="status" id="status"></p>
   <div id="result"></div>
-
   <footer>
     <p>A Fablevane thing, by Odile Garrick. Lines are quoted from Project Gutenberg texts of works published before 1929; each puzzle links to its source once you have finished.</p>
     <p><a href="archive.html">Past puzzles</a>: every puzzle so far, in one list.</p>
     <p>No accounts, no cookies. Visits are counted by GoatCounter, which sets no cookies and stores no identifiers.</p>
   </footer>
 </div>
-
 <div class="flash" id="flash" role="status"></div>
-
 <script src="puzzles.js?v=90"></script>
 <script>
 (function(){
   var P = window.PUZZLES || [];
   if (!P.length) { document.getElementById('line').textContent = 'No puzzles loaded.'; return; }
-
   var START = Date.UTC(2026, 0, 1);
   var now = new Date();
   var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
@@ -119,7 +98,6 @@
     return false;
   }
   var dailyIdx = Math.min(Math.max(puzzleOn(dayNum) - 1, 0), P.length - 1);
-
   // Archive: index.html#p=12 opens puzzle 12, as long as it has already run.
   var asked = 0;
   var hm = /^#p=(\d+)$/.exec(location.hash || '');
@@ -128,10 +106,8 @@
   var idx = playingPast ? asked - 1 : dailyIdx;
   var puzzle = P[idx];
   var dateKey = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
-
   var MAX = 4;
   var storeKey = playingPast ? 'firstlines.past.' + puzzle.gid : 'firstlines.' + dateKey;
-
   var els = {
     date: document.getElementById('dateLabel'),
     no: document.getElementById('puzzleNo'),
@@ -143,7 +119,6 @@
     result: document.getElementById('result'),
     flash: document.getElementById('flash')
   };
-
   els.date.textContent = playingPast ? 'From the archive' : now.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   els.no.textContent = 'Puzzle ' + (idx + 1) + ' of ' + P.length;
   els.line.textContent = puzzle.line;
@@ -157,7 +132,6 @@
     back.appendChild(bl);
     els.meta.parentNode.insertBefore(back, els.meta.nextSibling);
   }
-
   // Six options: the answer plus five others, fixed for the day so everyone sees the same set.
   function options(){
     var out = [puzzle.title];
@@ -174,21 +148,17 @@
     }
     return out;
   }
-
   var state = { guesses: [], done: false, won: false };
   try {
     var saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
     if (saved && saved.guesses) state = saved;
   } catch(e){}
-
   function save(){ try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch(e){} }
-
   function hintText(n){
     if (n === 1) return 'Published in ' + puzzle.year + '.';
     if (n === 2) return 'By ' + puzzle.author + '.';
     return '';
   }
-
   function grid(){
     var cells = '';
     for (var i = 0; i < MAX; i++) {
@@ -197,20 +167,17 @@
     }
     return cells;
   }
-
   function shareText(){
     var score = state.won ? state.guesses.length + '/' + MAX : 'X/' + MAX;
     var stamp = playingPast ? '#' + (idx + 1) : els.date.textContent;
     return 'First Lines \u00b7 ' + stamp + '\n' + grid() + ' ' + score + '\n' +
       'https://coldstartkits.github.io/first-lines/';
   }
-
   function flash(msg){
     els.flash.textContent = msg;
     els.flash.classList.add('on');
     setTimeout(function(){ els.flash.classList.remove('on'); }, 1600);
   }
-
   function copyShare(){
     var text = shareText();
     function done(){ flash('Copied. Paste it anywhere.'); }
@@ -225,7 +192,6 @@
       document.body.removeChild(ta);
     }
   }
-
   function renderAnswer(){
     els.opts.style.display = 'none';
     els.status.textContent = '';
@@ -253,7 +219,6 @@
     link.appendChild(a);
     box.appendChild(kick); box.appendChild(h); box.appendChild(by); box.appendChild(g); box.appendChild(link);
     els.result.appendChild(box);
-
     var share = document.createElement('div');
     share.className = 'share';
     var b1 = document.createElement('button');
@@ -274,7 +239,6 @@
     share.appendChild(row);
     els.result.appendChild(share);
   }
-
   function render(){
     var opts = options();
     els.opts.innerHTML = '';
@@ -298,7 +262,6 @@
       els.hints.appendChild(p);
     }
   }
-
   function guess(title){
     if (state.done) return;
     state.guesses.push(title);
@@ -307,7 +270,6 @@
     save();
     render();
   }
-
   render();
 })();
 </script>
