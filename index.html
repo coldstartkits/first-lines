@@ -91,13 +91,25 @@
   var now = new Date();
   var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   var dayNum = Math.floor((todayUTC - START) / 86400000);
-  var dailyIdx = ((dayNum % P.length) + P.length) % P.length;
+  // The day-to-puzzle map is a fixed list in puzzles.js: SCHEDULE[day] is the puzzle
+  // number that runs that day. It is appended to and never rewritten, so adding a
+  // puzzle at the end cannot change what ran before.
+  var S = window.SCHEDULE || [];
+  function puzzleOn(day){
+    if (day >= 0 && day < S.length) return S[day];
+    return S.length ? S[S.length - 1] : 1;
+  }
+  function hasRun(n){
+    for (var i = 0; i <= dayNum && i < S.length; i++) { if (S[i] === n) return true; }
+    return false;
+  }
+  var dailyIdx = Math.min(Math.max(puzzleOn(dayNum) - 1, 0), P.length - 1);
 
   // Archive: index.html#p=12 opens puzzle 12, as long as it has already run.
   var asked = 0;
   var hm = /^#p=(\d+)$/.exec(location.hash || '');
   if (hm) asked = parseInt(hm[1], 10);
-  var playingPast = asked >= 1 && asked <= dailyIdx + 1 && (asked - 1) !== dailyIdx;
+  var playingPast = asked >= 1 && asked <= P.length && (asked - 1) !== dailyIdx && hasRun(asked);
   var idx = playingPast ? asked - 1 : dailyIdx;
   var puzzle = P[idx];
   var dateKey = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
